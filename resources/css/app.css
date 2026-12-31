@@ -1,0 +1,399 @@
+@import "tailwindcss";
+:root {
+    --bg: #f5f8fc;
+    --card: white;
+    --ink: #12233b;
+    --muted: #596d84;
+    --line: #dfe7f0;
+    --blue: #036b9e;
+    font: 14px system-ui;
+    color: var(--ink);
+}
+.dark {
+    --bg: #0b1526;
+    --card: #142239;
+    --ink: #e6eff9;
+    --muted: #b3c2d5;
+    --line: #304159;
+    --blue: #65ceff;
+    color-scheme: dark;
+}
+.shell {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+}
+aside,
+.login {
+    background: #0b1526;
+    color: white;
+}
+aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 238px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 15px 12px;
+    z-index: 3;
+}
+.brand,
+.profile,
+.row,
+.line,
+header,
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.brand b,
+.profile b {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #38bdf8, #14b8a6);
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    color: #082037;
+}
+aside .brand,
+aside > small {
+    margin-left: 9px;
+}
+aside small {
+    font-size: 11px;
+    color: #9fb2cb;
+    margin-top: 7px;
+}
+nav {
+    overflow: auto;
+    flex: 1;
+    margin: 10px 0;
+}
+h5 {
+    font-size: 10px;
+    letter-spacing: 1.55px;
+    text-transform: uppercase;
+    color: #91a4bf;
+    margin: 17px 12px 7px;
+    font-weight: 700;
+}
+nav a {
+    color: #cad6e6;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+nav a:hover,
+.current {
+    background: #163553;
+    color: #65d5ff;
+}
+.current {
+    box-shadow: inset 3px 0 #38bdf8;
+}
+.profile {
+    border-top: 1px solid #273a51;
+    padding: 14px 6px 0;
+}
+.profile button {
+    margin-left: auto;
+    background: transparent;
+    padding: 6px;
+}
+section {
+    margin-left: 238px;
+}
+.fold aside {
+    display: none;
+}
+.fold section {
+    margin: 0;
+}
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 3%;
+    min-height: 68px;
+}
+.grow {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+main {
+    max-width: 1530px;
+    padding: 28px 3.5%;
+    margin: auto;
+}
+.line {
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+h1,
+h2,
+h3,
+strong,
+b {
+    font-weight: 650;
+}
+h1 {
+    font-size: 27px;
+    letter-spacing: -0.9px;
+}
+h2 {
+    font-size: 17px;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+p,
+small,
+summary {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 4px 0;
+    line-height: 1.55;
+}
+button,
+.btn,
+select,
+input,
+textarea {
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    max-width: 100%;
+    font-size: 13px;
+}
+button,
+.btn,
+select,
+summary {
+    cursor: pointer;
+}
+button,
+.btn {
+    background: #036b9e;
+    border: none;
+    color: white;
+    font-weight: 600;
+}
+button:hover,
+.btn:hover {
+    filter: brightness(1.13);
+}
+button:disabled {
+    opacity: 0.6;
+}
+.plain {
+    background: transparent;
+    color: var(--blue);
+}
+input:not([type="checkbox"]),
+textarea {
+    display: block;
+    width: 100%;
+    margin: 9px 0;
+}
+label {
+    display: block;
+    margin: 14px 0;
+}
+label select {
+    display: block;
+    margin-top: 7px;
+}
+.box {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--card);
+    padding: 21px;
+    min-width: 0;
+    margin-bottom: 17px;
+    box-shadow: 0 3px 8px #10244904;
+}
+.split,
+.kpis {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 17px;
+}
+.kpis {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+.kpis .box {
+    padding: 16px;
+}
+.kpis svg {
+    color: var(--blue);
+    margin-bottom: 13px;
+}
+.kpis strong {
+    font-size: 23px;
+    letter-spacing: -0.7px;
+}
+.kpis p {
+    font-size: 12px;
+}
+.row {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+}
+.chip,
+.demo,
+[role="status"] {
+    font-size: 12px;
+    font-weight: 650;
+    background: #cbf7ec;
+    color: #116457;
+    padding: 5px 9px;
+    border-radius: 8px;
+}
+.demo {
+    background: #fff1d2;
+    color: #91570a;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+}
+.issue {
+    margin-top: 19px;
+}
+.issue .line {
+    margin: 0;
+}
+progress {
+    width: 100%;
+    height: 7px;
+    accent-color: #0da99c;
+}
+.detail {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 15px;
+}
+.detail > * {
+    margin: 5px;
+}
+img,
+video {
+    max-height: 280px;
+    border-radius: 10px;
+}
+td {
+    padding: 6px 16px;
+}
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 30% 10%, #154364, #0b1526 65%);
+}
+.login form {
+    width: min(410px, 92vw);
+    padding: 35px;
+    color: #12233b;
+}
+.login h1 {
+    margin-top: 26px;
+    font-size: 23px;
+}
+.login button {
+    width: 100%;
+}
+[role="alert"]:not(:empty) {
+    padding: 12px;
+    background: #ffe6e5;
+    color: #9f2020;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+@media (max-width: 1300px) {
+    .kpis {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 960px) {
+    aside {
+        display: none;
+    }
+    .fold aside {
+        display: flex;
+        top: 67px;
+    }
+    section {
+        margin: 0;
+    }
+    .split {
+        display: block;
+    }
+    header {
+        gap: 4px;
+        position: sticky;
+        top: 0;
+        z-index: 4;
+    }
+    header small {
+        display: none;
+    }
+    header select {
+        max-width: 26vw;
+        padding: 8px 3px;
+    }
+    header .plain {
+        padding: 5px;
+    }
+    .box {
+        padding: 15px;
+    }
+}
+@media (max-width: 620px) {
+    .kpis {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+    .kpis .box {
+        margin: 0;
+    }
+    .line {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .line input {
+        flex: 1;
+        min-width: 100px;
+    }
+    .grow {
+        min-width: 90px;
+    }
+    header .grow {
+        display: none;
+    }
+    header {
+        justify-content: space-between;
+    }
+    h1 {
+        font-size: 23px;
+    }
+    .row {
+        gap: 7px;
+    }
+    .demo {
+        padding: 4px;
+    }
+    main {
+        padding-top: 16px;
+    }
+}
